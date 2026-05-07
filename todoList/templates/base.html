@@ -1,0 +1,13 @@
+<!doctype html>
+<title>{% block title %}Список задач{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body> 
+  <nav>
+    <h1><a href="{{ url_for('todoList.index') }}">Список задач</a></h1>
+  </nav>
+  <section class="content">
+  {% for message in get_flashed_messages() %}
+    <div class="flash">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</section>

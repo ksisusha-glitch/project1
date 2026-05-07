@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="get" action="{{ url_for('todoList.index') }}">
+    <label>Статус:
+        <select name="status">
+            <option value="all" {% if current_status == 'all' %}selected{% endif %}>Все</option>
+            <option value="active" {% if current_status == 'active' %}selected{% endif %}>Невыполненные</option>
+            <option value="completed" {% if current_status == 'completed' %}selected{% endif %}>Выполненные</option>
+        </select>
+    </label>
+    <label>Приоритет:
+        <select name="priority">
+            <option value="all" {% if current_priority == 'all' %}selected{% endif %}>Все</option>
+            {% for p in range(1,6) %}
+                <option value="{{ p }}" {% if current_priority == p|string %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit">Фильтровать</button>
+</form>
+
+<p>Сортировка:
+    <a href="{{ url_for('todoList.index', status=current_status, priority=current_priority, sort='due_asc') }}">По дате (up)</a> |
+    <a href="{{ url_for('todoList.index', status=current_status, priority=current_priority, sort='due_desc') }}">По дате (down)</a> |
+    <a href="{{ url_for('todoList.index', status=current_status, priority=current_priority, sort='prior_asc') }}">По приоритету (up)</a> |
+    <a href="{{ url_for('todoList.index', status=current_status, priority=current_priority, sort='prior_desc') }}">По приоритету (down)</a>
+</p>
+
+{% if tasks %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Описание</th>
+        <th>Дата</th>
+        <th>Приоритет</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task['id'] }}</td>
+        <td>{{ task['description'] }}</td>
+        <td>{{ task['due_date'] if task['due_date'] else '—' }}</td>
+        <td>{{ task['priority'] }}</td>
+        <td>{{ '🗸' if task['completed'] else ' ' }}</td>
+        <td>
+            <a href="{{ url_for('todoList.update', id=task['id']) }}">Редактировать</a>
+            <form method="post" action="{{ url_for('todoList.delete', id=task['id']) }}" style="display:inline;">
+                <button type="submit" onclick="return confirm('Удалить?')">Удалить</button>
+            </form>
+            <form method="post" action="{{ url_for('todoList.toggle', id=task['id']) }}" style="display:inline;">
+                <button type="submit">{{ 'Отменить' if task['completed'] else 'Выполнить' }}</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </table>
+    {% else %}
+    <p>Пока нет задач.</p>
+{% endif %}
+    <p><a href="{{ url_for('todoList.create') }}">Добавить новую задачу</a></p>
+{% endblock %}

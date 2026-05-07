@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Новая задача{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+    <label for="description">Описание:</label><br>
+    <input name="description" id="description" required value="{{ request.form['description'] }}"><br><br>
+
+    <label for="due_date">Дата выполнения:</label><br>
+    <input type="date" name="due_date" id="due_date" value="{{ request.form['due_date'] }}"><br><br>
+
+    <label for="priority">Приоритет (1-5):</label><br>
+    <input type="number" name="priority" id="priority" min="1" max="5" value="{{ request.form['priority'] or 3 }}"><br><br>
+
+    <button type="submit">Сохранить</button>
+  </form>
+{% endblock %}

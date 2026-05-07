@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Редактирование задачи "{{ task['id'] }}"{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+    <label>Описание:</label><br>
+      <input name="description" required value="{{ request.form['description'] or task['description'] }}">
+    <label>Дата выполнения:</label><br>
+      <input type="date" name="due_date" value="{{ request.form['due_date'] or task['due_date'] }}">
+    <label>Приоритет (1-5):</label><br>
+      <input type="number" name="priority" min="1" max="5" value="{{ request.form['priority'] or task['priority'] }}">
+    <button type="submit">Сохранить</button>
+  </form>
+{% endblock %}
